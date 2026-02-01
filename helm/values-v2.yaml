@@ -1,0 +1,10 @@
+frontend:
+  image:
+    tag: "1.26"
+backend:
+  image:
+    tag: "2.4-alpine"
+cache:
+  image:
+    tag: "7.2"
+

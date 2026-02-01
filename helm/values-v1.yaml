@@ -1,0 +1,10 @@
+frontend:
+  image:
+    tag: "1.25"
+backend:
+  image:
+    tag: "2.4"
+cache:
+  image:
+    tag: "7.0"
+

@@ -1,0 +1,36 @@
+# Frontend component
+frontend:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: nginx
+    tag: "1.25"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+
+# Backend component
+backend:
+  enabled: true
+  replicaCount: 2
+  image:
+    repository: httpd
+    tag: "2.4"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 8080
+
+# Cache component
+cache:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: redis
+    tag: "7.0"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 6379
+

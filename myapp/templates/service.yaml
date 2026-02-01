@@ -1,0 +1,45 @@
+{{- if .Values.frontend.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "myapp.fullname" . }}-frontend
+spec:
+  type: {{ .Values.frontend.service.type }}
+  ports:
+  - port: {{ .Values.frontend.service.port }}
+    targetPort: 80
+  selector:
+    app: {{ include "myapp.name" . }}-frontend
+    release: {{ .Release.Name }}
+---
+{{- end }}
+{{- if .Values.backend.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "myapp.fullname" . }}-backend
+spec:
+  type: {{ .Values.backend.service.type }}
+  ports:
+  - port: {{ .Values.backend.service.port }}
+    targetPort: 8080
+  selector:
+    app: {{ include "myapp.name" . }}-backend
+    release: {{ .Release.Name }}
+---
+{{- end }}
+{{- if .Values.cache.enabled }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "myapp.fullname" . }}-cache
+spec:
+  type: {{ .Values.cache.service.type }}
+  ports:
+  - port: {{ .Values.cache.service.port }}
+    targetPort: 6379
+  selector:
+    app: {{ include "myapp.name" . }}-cache
+    release: {{ .Release.Name }}
+{{- end }}
+
